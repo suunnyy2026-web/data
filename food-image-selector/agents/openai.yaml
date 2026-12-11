@@ -1,0 +1,4 @@
+interface:
+  display_name: Food Image Selector
+  short_description: Select and enhance the best three food photos from five candidates.
+  default_prompt: Select the three most appealing images from each five-photo food set, enhance them naturally, and save them in food-specific subfolders.
