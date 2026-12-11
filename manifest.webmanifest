@@ -1,0 +1,10 @@
+{
+  "name": "조 편성 앱",
+  "short_name": "조 편성 앱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#dff3fb",
+  "theme_color": "#dff3fb",
+  "lang": "ko",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

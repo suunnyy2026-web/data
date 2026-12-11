@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[조 편성 앱]</title>
+  <meta name="theme-color" content="#dff3fb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="조 편성 앱" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div><p class="eyebrow">TEAM MAKER</p><h1>[조 편성 앱]</h1><p class="subtitle">참가자 파일을 불러오고, 게스트를 추가한 뒤 원하는 조 수로 자동 편성합니다.</p></div>
+      <div class="hero-mark">✦</div>
+    </header>
+
+    <section class="panel">
+      <div class="panel-heading"><div><p class="section-kicker">01 · 참가자 데이터</p><h2>참가자 목록</h2></div><span id="countBadge" class="badge">0명</span></div>
+      <div class="toolbar"><label class="file-button">파일 선택<input id="fileInput" type="file" accept=".csv,.json,text/csv,application/json" /></label><span id="fileName">기본 데이터: participants.csv</span></div>
+      <div class="add-row"><input id="guestName" placeholder="게스트 이름" maxlength="20" /><select id="guestGender"><option>남</option><option>여</option></select><input id="guestAge" type="number" min="20" max="99" placeholder="나이" /><select id="guestSkill"><option>운전</option><option>청소</option><option>요리</option><option>상담</option><option>돌봄</option></select><button id="addGuest" class="primary">+ 게스트 추가</button></div>
+      <div class="table-wrap"><table><thead><tr><th>이름</th><th>성별</th><th>나이</th><th>특기</th><th></th></tr></thead><tbody id="participantBody"></tbody></table></div>
+      <button id="clearAll" class="text-button">전체 인원 삭제</button>
+    </section>
+
+    <section class="panel setup"><div class="panel-heading"><div><p class="section-kicker">02 · 조 편성</p><h2>몇 조로 나눌까요?</h2></div><div class="team-control"><button data-step="-1">−</button><strong id="teamCount">3</strong><button data-step="1">+</button></div></div><p class="hint">게스트는 같은 조에 들어가도록 묶어서 편성합니다.</p><button id="makeTeams" class="primary wide">자동으로 조 편성하기 <span>→</span></button></section>
+
+    <section id="result" class="panel result hidden"><div class="panel-heading"><div><p class="section-kicker">03 · 편성 결과</p><h2>우리 조를 확인하세요</h2></div><button id="remake" class="outline">다시 섞기</button></div><div id="teamGrid" class="team-grid"></div></section>
+  </main>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js'));</script>
+</body>
+</html>
